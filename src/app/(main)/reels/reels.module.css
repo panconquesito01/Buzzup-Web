@@ -1,0 +1,175 @@
+.reelsContainer {
+    height: calc(100vh - 80px);
+    /* Fill remaining space */
+    display: flex;
+    overflow: hidden;
+    position: relative;
+    /* On mobile, standard flow. On Desktop, flex row */
+}
+
+/* FEED COLUMN */
+.feedColumn {
+    flex: 1;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    height: 100%;
+
+    /* Hide Scrollbar */
+    scrollbar-width: none;
+}
+
+.feedColumn::-webkit-scrollbar {
+    display: none;
+}
+
+.reelWrapper {
+    height: 100%;
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    /* Center on mobile */
+    position: relative;
+    scroll-snap-align: start;
+    display: flex;
+    justify-content: center;
+    background: black;
+}
+
+@media (min-width: 1024px) {
+    .reelWrapper {
+        margin: 0;
+        /* Let flex handle it */
+        max-width: none;
+        background: #000;
+        border-right: 1px solid #222;
+    }
+}
+
+.videoPlayer {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.videoElement {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: cover;
+    /* Fill mobile screen */
+}
+
+@media (min-width: 1024px) {
+    .videoElement {
+        object-fit: contain;
+        /* Don't crop on large screens */
+        width: 100%;
+    }
+}
+
+/* OVERLAYS (Mobile Primarily) */
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    color: white;
+    z-index: 10;
+}
+
+.userInfo h3 {
+    margin-bottom: 8px;
+    font-size: 16px;
+}
+
+.actionsBar {
+    position: absolute;
+    bottom: 100px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    z-index: 20;
+}
+
+.actionBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.count {
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+/* DESKTOP SIDEBAR */
+.desktopSidebar {
+    display: none;
+}
+
+@media (min-width: 1024px) {
+    .desktopSidebar {
+        display: block;
+        width: 400px;
+        background: var(--bg-card);
+        border-left: 1px solid var(--border-color);
+        height: 100%;
+    }
+
+    /* Adjust Reel Wrapper when sidebar exists */
+    .overlay {
+        display: none;
+        /* Hide overlay info, show in sidebar instead */
+    }
+
+    .actionsBar {
+        display: none;
+        /* Hide floating actions, layout in sidebar */
+    }
+}
+
+.sidebarContent {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 24px;
+}
+
+.sidebarHeader {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.captionBox {
+    padding: 20px 0;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.commentsSection {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.comment {
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.inputArea {
+    padding-top: 20px;
+    border-top: 1px solid var(--border-color);
+}

@@ -1,0 +1,193 @@
+.splitLayout {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    background: var(--bg-page);
+}
+
+/* -- LEFT VISUAL SIDE -- */
+.visualSide {
+    display: none;
+    /* Custom logic */
+    position: relative;
+    overflow: hidden;
+    background: #000;
+    /* Fallback */
+}
+
+@media (min-width: 1024px) {
+    .visualSide {
+        display: flex;
+        flex: 1;
+        /* Takes up 50% or more */
+        background: radial-gradient(circle at top right, #1a1a2e, #000);
+        justify-content: center;
+        align-items: center;
+    }
+}
+
+.brandOverlay {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    color: white;
+    max-width: 400px;
+    padding: 20px;
+
+    /* Frosted card effect for text readability */
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+}
+
+.brandLogo {
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.brandTitle {
+    font-size: 36px;
+    font-weight: 800;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 0%, #a5a5a5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.brandText {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Decorative Orbs */
+.orb1,
+.orb2 {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    z-index: 1;
+}
+
+.orb1 {
+    width: 400px;
+    height: 400px;
+    background: var(--primary);
+    top: -100px;
+    left: -100px;
+    opacity: 0.4;
+    animation: float 10s ease-in-out infinite alternate;
+}
+
+.orb2 {
+    width: 300px;
+    height: 300px;
+    background: var(--secondary);
+    bottom: -50px;
+    right: -50px;
+    opacity: 0.3;
+    animation: float 8s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes float {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(30px, 50px);
+    }
+}
+
+
+/* -- RIGHT FORM SIDE -- */
+.formSide {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.formContent {
+    width: 100%;
+    max-width: 420px;
+    padding: 0 10px;
+}
+
+.mobileHeader {
+    display: block;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+@media (min-width: 1024px) {
+    .mobileHeader {
+        display: none;
+    }
+}
+
+.title {
+    font-size: 28px;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.subtitle {
+    margin-bottom: 32px;
+    color: var(--text-secondary);
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.inputGroup label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.forgotLink {
+    text-align: right;
+    font-size: 13px;
+    color: var(--primary);
+    font-weight: 500;
+}
+
+.footer {
+    margin-top: 32px;
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.linkAccent {
+    color: var(--primary);
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.errorBanner {
+    background: rgba(255, 59, 48, 0.1);
+    color: #FF3B30;
+    padding: 12px;
+    border-radius: var(--radius-s);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+}
